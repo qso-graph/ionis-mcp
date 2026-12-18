@@ -582,11 +582,14 @@ def grid_info(
                 "2 letters + 2 digits (+ optional 2 letters).")
 
     lat, lon = grid_lookup.get(valid)
+    # A subsquare is 1/24° of latitude and 1/12° of longitude, so it needs four decimals.
+    # Hemisphere letters with the magnitude, not a signed value: "-117.00° W" says west twice.
+    dp = 4 if len(valid) >= 6 else 2
 
     lines = [
         f"# Grid Info: {valid}\n",
-        f"**Latitude**: {lat:.2f}° {'N' if lat >= 0 else 'S'}",
-        f"**Longitude**: {lon:.2f}° {'E' if lon >= 0 else 'W'}",
+        f"**Latitude**: {abs(lat):.{dp}f}° {'N' if lat >= 0 else 'S'}",
+        f"**Longitude**: {abs(lon):.{dp}f}° {'E' if lon >= 0 else 'W'}",
         f"**Field**: {valid[:2]} | **Square**: {valid[:4]}",
     ]
 

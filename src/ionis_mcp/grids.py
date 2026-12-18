@@ -92,11 +92,17 @@ class GridLookup:
             conn.close()
 
     def get(self, grid: str) -> tuple[float, float]:
-        """Look up grid coordinates. Uses cache first, falls back to math."""
-        g = grid.strip().rstrip("\x00").upper()[:4]
+        """Look up grid coordinates. A 4-char square comes from the cache when it is
+        there; a 6-char subsquare is always computed, since the cache holds only
+        4-char squares and looking one up there returned the square's centre,
+        dropping the subsquare (DN13jo read as DN13)."""
+        g = grid.strip().rstrip("\x00").upper()
+        if len(g) >= 6:
+            return grid_to_latlon(g)
+        g = g[:4]
         if g in self._cache:
             return self._cache[g]
-        return grid_to_latlon(grid)
+        return grid_to_latlon(g)
 
     @property
     def size(self) -> int:
