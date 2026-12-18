@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- 6-character grids keep their subsquare. Grid lookups cut every grid to 4 characters before
+  checking the square cache, so `DN13jo` decoded to the centre of `DN13`. This affected
+  `grid_info` and the distance and azimuth of path tools given 6-character grids.
+- `grid_info` shows a western or southern coordinate once: `117.2083° W`, not `-117.21° W`.
+  A 6-character grid is shown to four decimals.
+
 ### Security
 
 - Locked dependencies: dnspython 2.9.2 (CVE-2026-128089) and

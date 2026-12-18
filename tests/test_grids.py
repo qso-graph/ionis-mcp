@@ -103,6 +103,16 @@ class TestGridLookup:
     def test_load_from_sqlite(self, grid_lookup_loaded):
         assert grid_lookup_loaded.size >= 6
 
+    def test_six_char_is_not_cut_to_its_square(self, grid_lookup_loaded):
+        """A 6-char grid is decoded to its subsquare even when its 4-char square is cached.
+
+        get() cut every grid to 4 chars before the cache, so DN13jo came back as DN13's
+        centre (43.5, -116.0 from the fixture) and the subsquare was lost.
+        """
+        lat, lon = grid_lookup_loaded.get("DN13jo")
+        assert abs(lat - 43.604167) < 1e-6
+        assert abs(lon - -117.208333) < 1e-6
+
     def test_cached_value_used(self, grid_lookup_loaded):
         """Cached value from SQLite should be returned."""
         lat, lon = grid_lookup_loaded.get("DN13")

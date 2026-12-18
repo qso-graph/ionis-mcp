@@ -194,6 +194,22 @@ class TestGridInfo:
         result = server_mod.grid_info("DN13", hour=14)
         assert "mid-June" in result or "month" in result.lower()
 
+    def test_six_char_centre(self):
+        """DN13jo decodes to its subsquare's centre, to four decimals."""
+        result = server_mod.grid_info("DN13jo")
+        assert "43.6042° N" in result
+        assert "117.2083° W" in result
+
+    def test_west_is_not_written_twice(self):
+        """A western longitude is "117.00° W", not "-117.00° W"."""
+        result = server_mod.grid_info("DN13")
+        assert "-1" not in result.split("**Longitude**:")[1].split("\n")[0]
+        assert "° W" in result
+
+    def test_southern_hemisphere(self):
+        result = server_mod.grid_info("RF80")
+        assert "° S" in result and "-" not in result.split("**Latitude**:")[1].split("\n")[0]
+
     def test_invalid_grid(self):
         result = server_mod.grid_info("ZZZZ")
         assert "Invalid" in result
