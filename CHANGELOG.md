@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.3] — 2026-12-18
+
 ### Fixed
 
 - 6-character grids keep their subsquare. Grid lookups cut every grid to 4 characters before
